@@ -262,8 +262,8 @@ export const sectors: Sector[] = [
     name: { fr: 'Hôtellerie', en: 'Hospitality' },
     headline: { fr: 'Faire ressentir le séjour. Avant l’arrivée.', en: 'Make the stay felt. Before arrival.' },
     description: {
-      fr: 'Révéler un lieu à travers son architecture, ses gestes et l’expérience de ses hôtes. Nous produisons des images pour vos campagnes et vos canaux, en lien avec votre équipe ou votre agence.',
-      en: 'Bring a property to life through its spaces, people and guest experience. We create campaign and channel assets in collaboration with your team or agency.',
+      fr: 'Nous créons des films de marque, des vidéos courtes et des photographies pour les hôtels de luxe, les resorts et les groupes hôteliers. Des images pour vos campagnes, votre site et vos réseaux sociaux.',
+      en: 'We create brand films, short videos and photography for luxury hotels, resorts and hotel groups, ready for your campaigns, website and social channels.',
     },
     needs: {
       fr: ['Présenter un établissement ou une nouvelle adresse', 'Faire découvrir l’expérience au-delà des chambres', 'Renouveler une bibliothèque de contenus de marque'],
@@ -279,8 +279,8 @@ export const sectors: Sector[] = [
     name: { fr: 'Voyage & destinations', en: 'Travel & destinations' },
     headline: { fr: 'Un lieu. Mille raisons d’y aller.', en: 'A place worth travelling for.' },
     description: {
-      fr: 'Paysages, rencontres, expériences : construire un récit qui donne envie de partir. Nos talents apportent leur regard de terrain à votre stratégie de destination.',
-      en: 'Landscapes, people and experiences come together in a story that invites the journey. Our filmmakers bring their on-location perspective to your destination strategy.',
+      fr: 'Nous produisons des films de destination, des vidéos courtes et des séries photo pour les offices de tourisme, les voyagistes et les marques du voyage. À diffuser sur votre site, vos réseaux et dans vos campagnes.',
+      en: 'We produce destination films, short videos and photography for tourism boards, tour operators and travel brands, for your website, social channels and campaigns.',
     },
     needs: {
       fr: ['Donner une identité visuelle à une destination', 'Mettre en scène un itinéraire ou une expérience', 'Créer des contenus pour une campagne saisonnière'],

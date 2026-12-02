@@ -1,6 +1,8 @@
 ---
 import {destinationCampaigns} from '../data/destination-campaigns';
 import DestinationPage from './DestinationPage.astro';
+import ElewanaCase from './ElewanaCase.astro';
+import {offerReference,prioritySeo} from '../data/priority-seo';
 import Reach from './Reach.astro';
 import Proposal from './Proposal.astro';
 import ProductionOffers from './ProductionOffers.astro';
@@ -17,6 +19,10 @@ import {talents,destinations} from '../data/editorial';
 import {href,tx,type Lang} from '../data/site';
 const {lang,path=''}=Astro.props as {lang:Lang;path:string};
 const [kind,id]=path.split('/');
+const fr=lang==='fr';
+const seo=prioritySeo[path]?.[lang];
+const reference=kind==='sectors'&&id ? offerReference(id) : undefined;
+const featuredFilm=reference ? {href:href(lang,'projects/'+reference.projectId)+'#film',label:reference.label[lang]} : undefined;
 const project=projectById(id);const sector=liveSectors.find(s=>s.id===id);const destination=destinations.find(d=>d.id===id);
 const picks=sector?projects.filter(p=>p.sectors.includes(sector.id)&&!p.portfolioOnly):projects;
 const heroPicks:Record<string,string>={travel:'samuel-kwan-13f1b1ebf6bd49279b59821517b45d63',food:'samuel-kwan-8218e39818084803818865e4ff74b712',fashion:'tom-levis',automotive:'duarte-creatum-royal-rides-1',aviation:'robin-jetex',jewellery:'zaid-wazzan-behance-116879129',architecture:'chuck-dumont-royalmount-magil-tisseur'};
@@ -26,11 +32,18 @@ const title=kind==='proposal'?(lang==='fr'?'Votre proposition commerciale':'Your
 const selectionData=selections.find(s=>s.id===id)||selections[0];
 const selection=selectionData.projectIds.map(id=>projectById(id)).filter((p):p is NonNullable<typeof p>=>!!p);
 ---
-<SiteLayout lang={lang} path={path} title={title} description={sector?.description[lang]||project?.description[lang]||destination?.description[lang]} hero={home||landing} noindex={kind==='selections'||kind==='intro'||kind==='proposal'} image={destination?destinationCampaigns[destination.id as keyof typeof destinationCampaigns].image:project?.poster||picks[0].poster} intro={home||landing}>
+<SiteLayout lang={lang} path={path} title={title} seoTitle={seo?.title} description={seo?.description||sector?.description[lang]||project?.description[lang]||destination?.description[lang]} hero={home||landing} noindex={kind==='selections'||kind==='intro'||kind==='proposal'} image={destination?destinationCampaigns[destination.id as keyof typeof destinationCampaigns].image:project?.poster||picks[0].poster} intro={home||landing}>
 {home&&<>
  <Hero lang={lang}/>
  <BrandLogos lang={lang}/>
- <section class="section light" id="sectors"><div class="sector-intro"><h2>{tx(lang,'your-world-our-next-destination-0671d')}</h2><p>{tx(lang,'an-international-collective-of-filmmakers-photog-56cb8')}</p></div><SectorGallery lang={lang}/></section>
+ <section class="section light" id="sectors"><div class="sector-intro"><h2>{tx(lang,'your-world-our-next-destination-0671d')}</h2><p>{tx(lang,'an-international-collective-of-filmmakers-photog-56cb8')}</p></div>
+  <nav class="portfolio-paths" aria-label={fr?'Offres et réalisations':'Services and work'}>
+   <a class="text-link" href={href(lang,'sectors/hospitality')}>{fr?'Films et photos pour hôtels':'Hotel films and photography'}<Icon size={18}/></a>
+   <a class="text-link" href={href(lang,'sectors/travel')}>{fr?'Films et photos de destination':'Destination films and photography'}<Icon size={18}/></a>
+   <a class="text-link" href={href(lang,'work')}>{fr?'Toutes les réalisations':'Explore all projects'}<Icon size={18}/></a>
+  </nav>
+  <SectorGallery lang={lang}/>
+ </section>
  <ProductionOffers lang={lang}/>
  <Proof lang={lang}/>
  <Atlas lang={lang}/>
@@ -38,8 +51,8 @@ const selection=selectionData.projectIds.map(id=>projectById(id)).filter((p):p i
  <section class="section dark"><div class="section-head"><h2>{tx(lang,'on-the-horizon-d4832')}</h2><p>{tx(lang,'destinations-chosen-for-the-stories-they-make-po-ffa20')}</p></div><Destinations lang={lang}/></section>
  <section class="section light collective-teaser"><h2>{tx(lang,'places-inspire-perspective-changes-everything-371f4')}</h2><p>{tx(lang,'a-lead-filmmaker-for-your-project-matthieu-overs-80b1c')}</p><div class="talent-work-strip">{['tom-levis','duarte-creatum-columbia-1','robin-jetex'].map(id=>projectById(id)).filter(Boolean).map(p=><a href={href(lang,'projects/'+p!.id)}><img src={p!.poster} alt={p!.title} loading="lazy" width="700" height="600"/><span>{talentNames(p!)}</span></a>)}</div><a class="text-link" href={href(lang,'collective')}>{tx(lang,'meet-the-collective-da6a2')}<Icon/></a><a class="reach-home text-link" href={href(lang,'collective')+'#visibility'}>{tx(lang,'the-reach-of-the-work-e7522')}<Icon/></a></section>
  </>}
-{landing&&sector&&<><Hero lang={lang} project={landingHero} title={sector.headline[lang]} description={sector.description[lang]} sector={sector.id}/><BrandLogos lang={lang} sector={sector.id}/><section class="section light"><div class="section-head"><h2>{tx(lang,'images-that-speak-your-language-dbc30')}</h2><p>{tx(lang,'a-selection-from-our-talents-portfolios-with-ori-1c700')}</p></div><div class="project-grid">{picks.map(p=><ProjectCard project={p} lang={lang}/>)}</div></section><section class="section dark deliverables"><h2>{tx(lang,'from-brand-film-to-the-first-scroll-4f84d')}</h2><div><p>{tx(lang,'we-shape-each-production-around-your-use-cases-t-cc3a4')}</p><ul>{sector.formats[lang].map(f=><li>{f}<Icon name="plus" size={18}/></li>)}</ul></div></section><section class="section light"><div class="section-head"><h2>{tx(lang,'the-right-perspectives-for-your-world-879df')}</h2></div><div class="talent-inline">{talents.filter(t=>picks.some(p=>p.creatorIds.includes(t.id))).map(t=><a href={href(lang,'collective')+'#'+t.id}>{t.name}<Icon/></a>)}</div></section><section class="section light" id="brief"><BriefForm lang={lang} context={sector.name[lang]}/></section></>}
-{kind==='projects'&&project&&<><section class="project-opening section dark"><a class="back-link" href={href(lang,'work')}>{tx(lang,'all-selected-work-c676d')}<Icon/></a><h1>{project.title}</h1><div class="project-topline"><span>{talentNames(project)}</span><span>{project.location?.label[lang]||tx(lang,'collective-portfolio-ad8e2')}</span><span>{project.personal?tx(lang,'personal-film-b11f7'):project.portfolioOnly?tx(lang,'portfolio-film-57917'):tx(lang,'from-our-talents-portfolios-0b2e2')}</span></div><div id="film"><Film project={project} lang={lang}/></div>{project.socialUrl&&<div class="social-reference"><p>{tx(lang,'see-the-content-in-its-original-publication-6bb16')}</p><a class="text-link" href={project.socialUrl} target="_blank" rel="noopener">{tx(lang,'the-instagram-post-ffbb8')}<Icon/></a></div>}</section><section class="section light project-story"><h2>{project.client}</h2><div><p class="lead">{project.description[lang]}</p><dl class="credit-list"><dt>{lang==='fr'?'Talents du collectif':'Collective talents'}</dt><dd>{talentNames(project)}</dd><dt>{tx(lang,'credits-293a6')}</dt><dd><a href={href(lang,'credits')+'#project-'+project.id}>{lang==='fr'?'Crédits complets de la réalisation':'Full project credits'}</a></dd><dt>{tx(lang,'industries-08771')}</dt><dd>{project.sectors.map(s=>liveSectors.find(v=>v.id===s)).filter(Boolean).map(s=><a href={href(lang,'sectors/'+s!.id)}>{s!.name[lang]}</a>)}</dd></dl><a class="text-link" href={href(lang,'contact')+'?project='+encodeURIComponent(project.client)}>{tx(lang,'imagine-your-production-a5810')}<Icon/></a></div></section>{project.gallery.length>0&&<section class="project-gallery">{project.gallery.map((image,i)=><img src={image} alt={project.title+' — '+tx(lang,'photograph-fd019')+' '+(i+1)} loading="lazy" width="1600" height="1100"/>)}</section>}<section class="section light"><div class="section-head"><h2>{tx(lang,'keep-exploring-9e568')}</h2></div><div class="project-grid">{projects.filter(p=>p.id!==project.id&&p.sectors.some(s=>project.sectors.includes(s))).slice(0,2).map(p=><ProjectCard project={p} lang={lang}/>)}</div></section></>}
+{landing&&sector&&<><Hero lang={lang} project={landingHero} title={sector.headline[lang]} description={sector.description[lang]} sector={sector.id} reference={featuredFilm}/><BrandLogos lang={lang} sector={sector.id}/><section class="section light"><div class="section-head"><h2>{tx(lang,'images-that-speak-your-language-dbc30')}</h2><p>{tx(lang,'a-selection-from-our-talents-portfolios-with-ori-1c700')}</p></div><div class="project-grid">{picks.map(p=><ProjectCard project={p} lang={lang}/>)}</div></section><section class="section dark deliverables"><h2>{tx(lang,'from-brand-film-to-the-first-scroll-4f84d')}</h2><div><p>{tx(lang,'we-shape-each-production-around-your-use-cases-t-cc3a4')}</p><ul>{sector.formats[lang].map(f=><li>{f}<Icon name="plus" size={18}/></li>)}</ul></div></section><section class="section light"><div class="section-head"><h2>{tx(lang,'the-right-perspectives-for-your-world-879df')}</h2></div><div class="talent-inline">{talents.filter(t=>picks.some(p=>p.creatorIds.includes(t.id))).map(t=><a href={href(lang,'collective')+'#'+t.id}>{t.name}<Icon/></a>)}</div></section><section class="section light" id="brief"><BriefForm lang={lang} context={sector.name[lang]}/></section></>}
+{kind==='projects'&&project&&<><section class="project-opening section dark"><a class="back-link" href={href(lang,'work')}>{tx(lang,'all-selected-work-c676d')}<Icon/></a><h1>{project.title}</h1><div class="project-topline"><span>{talentNames(project)}</span><span>{project.location?.label[lang]||tx(lang,'collective-portfolio-ad8e2')}</span><span>{project.personal?tx(lang,'personal-film-b11f7'):project.portfolioOnly?tx(lang,'portfolio-film-57917'):tx(lang,'from-our-talents-portfolios-0b2e2')}</span></div><div id="film"><Film project={project} lang={lang}/></div>{project.socialUrl&&<div class="social-reference"><p>{tx(lang,'see-the-content-in-its-original-publication-6bb16')}</p><a class="text-link" href={project.socialUrl} target="_blank" rel="noopener">{tx(lang,'the-instagram-post-ffbb8')}<Icon/></a></div>}</section><section class="section light project-story"><h2>{project.id==='elewana-collection'?(fr?'Le projet Elewana':'The Elewana project'):project.client}</h2><div><p class="lead">{project.description[lang]}</p>{project.id==='elewana-collection'&&<ElewanaCase lang={lang}/>}<dl class="credit-list"><dt>{lang==='fr'?'Talents du collectif':'Collective talents'}</dt><dd>{talentNames(project)}</dd><dt>{tx(lang,'credits-293a6')}</dt><dd><a href={href(lang,'credits')+'#project-'+project.id}>{lang==='fr'?'Crédits complets de la réalisation':'Full project credits'}</a></dd><dt>{tx(lang,'industries-08771')}</dt><dd>{project.sectors.map(s=>liveSectors.find(v=>v.id===s)).filter(Boolean).map(s=><a href={href(lang,'sectors/'+s!.id)}>{project.id==='elewana-collection'&&s!.id==='hospitality'?(fr?'Production vidéo pour hôtels de luxe':'Luxury hotel video production'):s!.name[lang]}</a>)}</dd></dl><a class="text-link" href={href(lang,'contact')+'?project='+encodeURIComponent(project.client)}>{project.id==='elewana-collection'?(fr?'Parler de votre projet hôtelier':'Discuss your hotel project'):tx(lang,'imagine-your-production-a5810')}<Icon/></a></div></section>{project.gallery.length>0&&<section class="project-gallery">{project.gallery.map((image,i)=><img src={image} alt={project.title+' — '+tx(lang,'photograph-fd019')+' '+(i+1)} loading="lazy" width="1600" height="1100"/>)}</section>}<section class="section light"><div class="section-head"><h2>{tx(lang,'keep-exploring-9e568')}</h2></div><div class="project-grid">{projects.filter(p=>p.id!==project.id&&p.sectors.some(s=>project.sectors.includes(s))).slice(0,2).map(p=><ProjectCard project={p} lang={lang}/>)}</div></section></>}
 {kind==='work'&&<section class="section light page-opening"><div class="page-title"><h1>{title}</h1><p>{tx(lang,'films-and-images-that-speak-for-themselves-explo-706ac')}</p></div><div class="filters"><label>{tx(lang,'industry-65a6b')}<select data-filter="sector"><option value="">{tx(lang,'all-industries-8416c')}</option>{liveSectors.map(s=><option value={s.id}>{s.name[lang]}</option>)}</select></label><label>Format<select data-filter="format"><option value="">{tx(lang,'all-formats-96d90')}</option><option value="film">Film</option><option value="social">{tx(lang,'vertical-film-58541')}</option><option value="photo">{tx(lang,'photography-e99cf')}</option></select></label><label>{tx(lang,'location-7791e')}<select data-filter="place"><option value="">{tx(lang,'all-locations-ebc28')}</option>{[...new Set(projects.map(p=>p.location?.label[lang]).filter(Boolean))].map(p=><option value={p}>{p}</option>)}</select></label><button data-reset-filters>{tx(lang,'reset-e0e2a')}</button></div><p class="filter-count" aria-live="polite" data-filter-count>{projects.length} {tx(lang,'projects-d4e7e')}</p><div class="project-grid">{projects.map(p=><ProjectCard project={p} lang={lang}/>)}</div><div class="empty-state" data-empty hidden><h2>{tx(lang,'let-s-find-the-right-film-1be34')}</h2><p>{tx(lang,'try-another-filter-or-tell-us-what-you-need-785f6')}</p><a href={href(lang,'contact')}>{tx(lang,'let-s-talk-about-your-project-e9aab')}</a></div></section>}
 {kind==='atlas'&&<div class="atlas-page"><Atlas lang={lang} standalone/><div class="atlas-bottom section dark"><h2>{tx(lang,'somewhere-else-in-mind-a0df1')}</h2><p>{tx(lang,'tell-us-where-and-when-we-will-explore-the-right-a5225')}</p><a class="outline-button" href={href(lang,'bespoke')}>{tx(lang,'shape-your-production-6eb86')}<Icon/></a></div></div>}
 {kind==='sectors'&&!sector&&<section class="section light page-opening"><div class="page-title"><h1>{title}</h1><p>{tx(lang,'choose-your-industry-discover-the-work-talents-a-5033c')}</p></div><SectorGallery lang={lang} directory/><p>{tx(lang,'can-t-see-your-industry-here-let-s-build-a-selec-bb21d')} <a href={href(lang,'contact')}>{tx(lang,'contact-us-f02ff')}</a></p></section>}
@@ -55,3 +68,23 @@ const selection=selectionData.projectIds.map(id=>projectById(id)).filter((p):p i
 {kind==='proposal'&&<Proposal lang={lang}/>}
 {kind==='404'&&<section class="section light page-opening"><h1>{tx(lang,'another-way-forward-fca87')}</h1><p>{tx(lang,'this-page-could-not-be-found-explore-the-films-a-00fc9')}</p><a class="text-link" href={href(lang)}>{tx(lang,'back-to-home-ff242')}<Icon/></a></section>}
 </SiteLayout>
+
+<style>
+  .portfolio-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px clamp(22px, 4vw, 56px);
+    margin: -12px 0 36px;
+  }
+  .portfolio-paths .text-link {
+    width: fit-content;
+    min-height: 44px;
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .portfolio-paths {
+      flex-direction: column;
+      margin-top: 0;
+    }
+  }
+</style>
