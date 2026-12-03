@@ -1,0 +1,27 @@
+---
+import { site } from "../data/site";
+const { lang } = Astro.props as { lang: "fr" | "en" | "it" };
+const roles = {
+  fr: ["Directeur LR&G", "Pour discuter d’une proposition, de son budget ou d’un partenariat.", "Direction des projets Unmissabl", "Pour préparer un tournage, choisir l’équipe et organiser la livraison des images."],
+  en: ["Director, LR&G", "For proposals, budgets and partnerships.", "Project Director, Unmissabl", "For shoot planning, crew selection and delivery."],
+  it: ["Direttore di LR&G", "Per proposte, preventivi e collaborazioni.", "Direzione progetti Unmissabl", "Per organizzare le riprese, scegliere la squadra e concordare le consegne."]
+}[lang];
+---
+<div class="contacts">
+  <article>
+    <h2>Emmanuel Grancher</h2><strong>{roles[0]}</strong><p>{roles[1]}</p>
+    <a href="tel:+33651403369">+33 6 51 40 33 69</a><a href="mailto:egrancher@lr-g.com">egrancher@lr-g.com</a>
+  </article>
+  <article>
+    <h2>Matthieu Dalle-Berardinelli</h2><strong>{roles[2]}</strong><p>{roles[3]}</p>
+    <a href={'tel:+' + site.whatsapp}>+33 7 81 72 76 89</a><a href={'mailto:' + site.email}>{site.email}</a><a href={'https://wa.me/' + site.whatsapp}>WhatsApp</a>
+  </article>
+</div>
+<style>
+.contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-block:2rem 4rem}
+article {border-top:1px solid currentColor;padding-top:1.5rem}
+h2 {font-size:clamp(1.45rem,3vw,2.4rem);margin-bottom:.55rem}
+strong {font-size:.92rem} p {margin-block:.6rem}
+a {display:inline-flex;align-items:center;min-height:44px;margin-right:1rem;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:680px){.contacts{grid-template-columns:1fr}}
+</style>

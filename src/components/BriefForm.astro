@@ -1,19 +1,26 @@
 ---
+import {italianBrief} from '../i18n/brief-it';
 import {briefMessages} from '../i18n/brief';
 import {site,href,type Lang} from '../data/site';
 import Icon from './Icon.astro';
-const {lang,context=''}=Astro.props as {lang:Lang;context?:string};
-const copy=briefMessages[lang];const email=typeof site.email==='string'?site.email:'';
+interface Props {
+  lang: Lang | 'it';
+  context?: string;
+  offers?: { label: string; choices: readonly string[] };
+}
+const {lang, context = '', offers} = Astro.props;
+const copy=lang === 'it' ? italianBrief : briefMessages[lang];const email=typeof site.email==='string'?site.email:'';
 const sitekey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY||'';
 ---
 <section class="brief" data-brief-root data-lang={lang} data-sitekey={sitekey} data-words={JSON.stringify(copy)}>
  <div class="brief-intro"><h2>{copy.title}</h2><p>{copy.intro}</p></div>
  <form class="brief-form" method="post" action="/api/contact" data-brief-form>
   <input type="hidden" name="language" value={lang}/><input type="hidden" name="context" value={context}/>
-  <input type="hidden" name="sector"/><input type="hidden" name="destination"/><input type="hidden" name="project"/>
+  <input type="hidden" name="sector"/><input type="hidden" name="destination"/>{!offers && <input type="hidden" name="project"/>}
   <div class="honeypot" aria-hidden="true"><label>{copy.website}<input name="website" tabindex="-1" autocomplete="off"/></label></div>
   <div class="brief-form-notes"><p>{copy.required}</p><p class="context-note" data-context-summary hidden></p><p class="local-note" data-local-note hidden>{copy.local}</p></div>
   <div class="brief-fields">
+   {offers && <label class="field field-wide"><span>{offers.label}</span><select name="project">{offers.choices.map(choice => <option value={choice}>{choice}</option>)}</select></label>}
    <label class="field"><span>{copy.brand} *</span><input name="brand" autocomplete="organization" maxlength="160" required/></label>
    <label class="field"><span>{copy.name} *</span><input name="name" autocomplete="name" maxlength="120" required/></label>
    <label class="field field-wide"><span>{copy.email} *</span><input name="email" type="email" autocomplete="email" maxlength="254" required/></label>
@@ -28,7 +35,7 @@ const sitekey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY||'';
    <label class="distribution field-wide"><input type="checkbox" name="distribution" value="requested"/><span>{copy.distribution}<small>{copy.distributionNote}</small></span></label>
   </div>
   <div class="challenge-area" data-challenge-area hidden><p>{copy.challenge}</p><div data-turnstile></div><button type="button" class="challenge-retry" data-challenge-retry hidden>{copy.retryChallenge}</button></div>
-  <div class="brief-actions"><button type="submit" disabled data-prepare><span data-submit-label>{copy.prepare}</span><Icon size={18}/></button><p>{copy.privacy} <a href={href(lang,'privacy')}>{copy.privacyLink}</a></p></div>
+  <div class="brief-actions"><button type="submit" disabled data-prepare><span data-submit-label>{copy.prepare}</span><Icon size={18}/></button><p>{copy.privacy} <a href={href(lang==='it'?'en':lang,'privacy')}>{copy.privacyLink}</a></p></div>
   <p class="brief-result" data-brief-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
   <noscript><p>{copy.noScript}</p></noscript>
  </form>
@@ -44,10 +51,21 @@ const sitekey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY||'';
   const notify=(text:string,error=false)=>{status.textContent=text;status.hidden=false;status.classList.toggle('is-error',error);};
   const input=(name:string)=>form.elements.namedItem(name) as HTMLInputElement|null;
   const query=new URLSearchParams(location.search);const hints:string[]=[];if(input('context')?.value)hints.push(input('context')!.value);
+  if(root.dataset.lang === 'it'){
+   for(const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')){
+    const validate = () => {
+     field.setCustomValidity('');
+     if(field.validity.valueMissing) field.setCustomValidity('Compila questo campo.');
+     else if(field.validity.typeMismatch) field.setCustomValidity('Inserisci un indirizzo email valido.');
+    };
+    field.addEventListener('invalid', validate);
+    field.addEventListener('input', validate);
+   }
+  }
   const destinations=root.dataset.lang==='fr'?{egypt:'Égypte',france:'France — Côte d’Azur'}:{egypt:'Egypt',france:'France — Côte d’Azur'};
   const sectors=root.dataset.lang==='fr'?{hospitality:'Hôtellerie',travel:'Voyage & destinations',hotels:'Hôtels',resorts:'Resorts',automotive:'Automobile',equestrian:'Haras',estates:'Domaines & villas',vineyards:'Vignobles'}:{hospitality:'Hospitality',travel:'Travel & destinations',hotels:'Hotels',resorts:'Resorts',automotive:'Automotive',equestrian:'Stud farms',estates:'Estates & villas',vineyards:'Vineyards'};
   for(const name of ['sector','destination','project']){const raw=(query.get(name)||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,160);if(!raw)continue;const dictionary:Record<string,string>=name==='destination'?destinations:name==='sector'?sectors:{};const value=dictionary[raw]||raw;input(name)!.value=value;hints.push(value);if(name==='destination'&&!input('location')!.value)input('location')!.value=value;}
-  if(hints.length){const summary=root.querySelector<HTMLElement>('[data-context-summary]')!;summary.textContent=words.context+' — '+hints.join(' · ');summary.hidden=false;}
+  if(hints.length && !form.querySelector('select[name="project"]')){const summary=root.querySelector<HTMLElement>('[data-context-summary]')!;summary.textContent=words.context+' — '+hints.join(' · ');summary.hidden=false;}
   document.addEventListener('unmissabl:trip-context',((event:CustomEvent<{sector:string;destination:string;period:string}>)=>{
    const detail=event.detail;if(detail.destination!=='france')return;
    const destination=destinations.france;input('sector')!.value=detail.sector;input('destination')!.value=destination;

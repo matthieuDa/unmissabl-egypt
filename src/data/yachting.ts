@@ -1,0 +1,40 @@
+export const campaignLanguages = ['fr', 'en', 'it'] as const;
+export type CampaignLanguage = typeof campaignLanguages[number];
+export const campaign = {
+  fr: {
+    title: 'Films de yachts et documentaires de chantier', description: 'Photographies et films pour la location de yachts. Documentaires de construction pour les chantiers navals et leurs armateurs.',
+    charter: 'Location de yachts', shipyard: 'Chantiers navals', image: 'Illustration éditoriale de synthèse',
+    charterTitle: 'Des images pour mettre votre yacht en location.',
+    charterText: 'Pour l’annonce, nous photographions les cabines, le pont et les espaces de vie. Pour la campagne de saison, nous embarquons avec l’équipage et filmons une journée à bord, de l’accueil des passagers au retour au port.',
+    formats: [['Fiche bateau','20 photos retouchées pour l’annonce et la brochure. Une visite filmée peut compléter la série.'],['Campagne de saison','Un film de 60 à 90 secondes, 30 photos et 8 vidéos verticales pour votre site et vos réseaux.'],['Réseaux sociaux','Une session à bord pour produire 8 Reels prêts à publier.']],
+    coast: 'Côte d’Azur, printemps 2027', coastText: 'En regroupant les tournages dans un même port, plusieurs marques peuvent partager les frais de déplacement. Si un hôtel et un loueur souhaitent s’associer, nous pouvons filmer le séjour et la sortie en mer sur le même déplacement. Chacun convient des images qu’il pourra diffuser.',
+    shipTitle: 'Le film de construction, remis à l’armateur.',
+    shipText: 'Le jour de la livraison, l’armateur découvre le bateau terminé. Le film lui montre ce qu’il a rarement vu : la coque en atelier, la pose des boiseries, les mains du sellier et les premiers essais en mer.',
+    shipDetail: 'LR&G pilote le documentaire. Notre premier échange porte sur la prochaine étape à filmer avant qu’elle disparaisse. Le réalisateur et le chantier fixent ensuite les interventions, le montage et les extraits que l’armateur autorise à diffuser.',
+    quoteCharter: 'Demander un devis pour la flotte', quoteShip: 'Préparer un documentaire sur devis', offer: 'Votre offre', skip: 'Aller au contenu', proof: 'Référence hôtelière du collectif', ref:'Découvrir le film Elewana Collection', langNav:'Langues',
+  },
+  en: {
+    title: 'Yacht charter films and shipyard documentaries', description: 'Photography and films for charter fleets. Construction documentaries for shipyards and yacht owners.',
+    charter: 'Yacht charter', shipyard: 'Shipyards', image: 'AI-generated editorial illustration',
+    charterTitle: 'Photography and films for your charter fleet.',
+    charterText: 'For a listing, we photograph the cabins, deck and guest spaces. For a season campaign, we join the crew and film a day on board, from welcoming guests to the return to port.',
+    formats: [['Yacht listing','20 retouched photographs for the listing and brochure, with an optional filmed walkthrough.'],['Season campaign','A 60–90 second film, 30 photographs and 8 vertical videos for your website and social channels.'],['Social media','One session on board for 8 ready-to-publish Reels.']],
+    coast: 'French Riviera, spring 2027', coastText: 'Scheduling shoots in the same port lets brands share crew travel costs. A hotel and a charter operator can also commission a stay and a day at sea on the same trip and agree how each partner will use the footage.',
+    shipTitle: 'A film of the build, handed to the owner.',
+    shipText: 'At handover, the owner sees the finished yacht. The film shows what they rarely get to see along the way. The hull in the shed, the fitting of the woodwork, the hands stitching the upholstery and the first sea trials.',
+    shipDetail: 'LR&G leads the documentary. We start by asking which part of the build needs filming before it disappears from view. The director and the yard then plan the shoot dates, edit and excerpts the owner authorises for release.',
+    quoteCharter: 'Request a fleet production quote', quoteShip: 'Request a documentary proposal', offer: 'Your offer', skip: 'Skip to content', proof: 'Hotel film from our collective’s portfolio', ref:'Watch the Elewana Collection film', langNav:'Languages',
+  },
+  it: {
+    title: 'Film per il charter e documentari di cantiere', description: 'Fotografie e video per il noleggio di yacht. Documentari sulla costruzione dedicati ai cantieri navali e agli armatori.',
+    charter: 'Noleggio yacht', shipyard: 'Cantieri navali', image: 'Illustrazione editoriale generata con IA',
+    charterTitle: 'Foto e film per la vostra flotta a noleggio.',
+    charterText: 'Per l’annuncio fotografiamo cabine, ponti e spazi comuni. Per la campagna stagionale saliamo a bordo con l’equipaggio e seguiamo una giornata in mare, dall’accoglienza degli ospiti al rientro in porto.',
+    formats: [['Scheda yacht','20 fotografie ritoccate per l’annuncio e la brochure. Su richiesta, anche una visita filmata.'],['Campagna stagionale','Un film di 60–90 secondi, 30 fotografie e 8 video verticali per il sito e i canali social.'],['Canali social','Una sessione a bordo per realizzare 8 Reel pronti da pubblicare.']],
+    coast: 'Costa Azzurra, primavera 2027', coastText: 'Riunire più riprese nello stesso porto permette di condividere le spese di trasferta. Un albergo e una società di charter possono commissionare insieme le immagini del soggiorno e dell’uscita in mare, concordandone gli utilizzi.',
+    shipTitle: 'Il film della costruzione, da consegnare all’armatore.',
+    shipText: 'Alla consegna l’armatore vede lo yacht finito. Il film gli mostra ciò che raramente ha potuto osservare in cantiere. Lo scafo in officina, la posa delle boiserie, le mani del tappezziere e le prime prove in mare.',
+    shipDetail: 'LR&G segue il documentario. Nel primo incontro individuiamo la prossima fase da riprendere prima che venga coperta dalle lavorazioni successive. Il regista e il cantiere concordano le riprese, il montaggio e gli estratti di cui l’armatore autorizza la diffusione.',
+    quoteCharter: 'Richiedi un preventivo per la flotta', quoteShip: 'Richiedi una proposta per il documentario', offer: 'La tua scelta', skip: 'Vai al contenuto', proof: 'Un film del collettivo per il settore alberghiero', ref:'Guarda il film Elewana Collection (in inglese)', langNav:'Lingue',
+  },
+} as const;

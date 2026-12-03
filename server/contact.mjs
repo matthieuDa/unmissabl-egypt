@@ -30,7 +30,7 @@ export function validateBrief(raw) {
   if(data.website) return {error:'spam'};
   for(const field of required)if(!data[field])return {error:'invalid',field};
   if(!emailPattern.test(data.email)) return {error:'invalid',field:'email'};
-  if(data.language && !['fr','en'].includes(data.language))return {error:'invalid',field:'language'};
+  if(data.language && !['fr','en','it'].includes(data.language))return {error:'invalid',field:'language'};
   if(data.deadline && !/^\d{4}-\d{2}-\d{2}$/.test(data.deadline))return {error:'invalid',field:'deadline'};
   if(data.requestId && !/^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(data.requestId))return {error:'invalid',field:'requestId'};
   data.language ||= 'fr';
