@@ -19,7 +19,9 @@ npm test
 npm run preview:commercial
 ```
 
-L’aperçu complet est disponible sur [http://127.0.0.1:4322/fr/](http://127.0.0.1:4322/fr/) et [http://127.0.0.1:4322/en/](http://127.0.0.1:4322/en/). Le port peut être changé avec `PORT=4323 npm run preview:commercial`. Reconstruire après modification des sources pour actualiser cet aperçu.
+L’aperçu du site public est disponible sur [http://127.0.0.1:4322/fr/](http://127.0.0.1:4322/fr/) et [http://127.0.0.1:4322/en/](http://127.0.0.1:4322/en/). La variable `PORT` permet de changer le port. Reconstruire après modification des sources pour actualiser cet aperçu.
+
+`npm run preview:internal` ouvre un second aperçu sur le port 4324 avec l’éditeur de proposition, le comparateur des montages d’introduction et la commande pour rejouer l’entrée. Cet aperçu écoute sur ce Mac et utilise `.local/preview/`. Netlify publie le dossier `dist/`, produit par `npm run build`.
 
 `npm run check` vérifie Astro et TypeScript ; `npm run validate` contrôle les contenus et leurs relations ; `npm test` exécute les tests fonctionnels, dont un serveur HTTP local temporaire. Le serveur de développement `npm run dev` permet de travailler sur l’interface, mais ne fournit pas seul l’API de contact. Les contrôles visuels, clavier et PDF complètent ces commandes.
 
@@ -27,10 +29,10 @@ L’aperçu complet est disponible sur [http://127.0.0.1:4322/fr/](http://127.0.
 
 - Prospection par voyage : `/fr/destinations/france/` et `/en/destinations/france/`, avec onglets Hôtels & yachting, Automobile, Domaines & villas, Vignobles et Haras. Le paramètre `?sector=...` ouvre directement le bon projet ; voir les liens dans le guide commercial. Les anciennes pages `/solutions/...` ont été retirées.
 - Destinations : Égypte, fenêtres d’octobre et décembre 2026 ; France — Côte d’Azur, printemps 2027. Octobre est identifié comme une fenêtre passée, sans affirmer qu’une production a eu lieu. L’Islande a été retirée.
-- Proposition personnalisable : `/fr/proposal/` et `/en/proposal/`. Renseigner les montants et le périmètre, puis utiliser « Imprimer / enregistrer en PDF ». Aucun prix manquant n’est présenté comme gratuit.
+- Proposition personnalisable dans l’aperçu interne aux adresses `/fr/proposal/` et `/en/proposal/`. Renseigner les montants et le périmètre, puis utiliser « Imprimer / enregistrer en PDF ». Aucun prix manquant n’est présenté comme gratuit.
 - Formulaire : `/fr/contact/` et `/en/contact/`, également intégré aux pages commerciales avec leur contexte.
 
-Voir [les parcours de prospection](docs/commercial-landings.md) et [le fonctionnement des propositions](docs/proposal-template.md). Les propositions ne sont pas indexées, mais ne sont pas protégées par une authentification. Les brouillons sont exportés volontairement en JSON ; aucun envoi au prospect n’est automatique.
+Les brouillons de proposition s’exportent en JSON. [Parcours de prospection](docs/commercial-landings.md) · [Fonctionnement des propositions](docs/proposal-template.md)
 
 ## Contact local et réception réelle
 

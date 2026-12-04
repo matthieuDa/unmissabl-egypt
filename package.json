@@ -11,7 +11,8 @@
     "check": "astro check",
     "validate": "node --experimental-strip-types scripts/validate-content.ts",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "preview:commercial": "node scripts/preview-contact.mjs"
+    "preview:commercial": "node scripts/preview-contact.mjs",
+    "preview:internal": "astro build --mode internal --outDir .local/preview && node scripts/preview-contact.mjs --internal"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",

@@ -318,6 +318,15 @@ for(const locale of locales)check(`${locale} homepage refinement`,()=>{
 });
 
 check('Built site', () => assert.ok(pages.length && existsSync(path.join(distDir, 'index.html')), 'Run npm run build before validation'));
+check('Internal tools stay out of the public build', () => {
+  for (const locale of locales) {
+    assert.equal(targetFile(`/${locale}/intro/`), undefined, 'Intro comparison is public');
+    assert.equal(targetFile(`/${locale}/proposal/`), undefined, 'Proposal editor is public');
+  }
+  for (const page of pages) {
+    assert.ok(!page.tags.some(tag => tag.attrs.class?.split(/\s+/).includes('replay-intro')), `Replay button on ${page.url.pathname}`);
+  }
+});
 for (const page of pages) {
   const label = path.relative(distDir, page.file);
   const baseTag = page.tags.find(tag => tag.name === 'base' && tag.attrs.href);

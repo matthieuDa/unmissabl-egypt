@@ -5,9 +5,10 @@ import {stat,realpath,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {handleContact} from '../server/contact.mjs';
-const root=resolve(fileURLToPath(new URL('../dist',import.meta.url)));
+const internal=process.argv.includes('--internal');
+const root=resolve(fileURLToPath(new URL(internal?'../.local/preview':'../dist',import.meta.url)));
 const captureDir=resolve(fileURLToPath(new URL('../.local/contacts',import.meta.url)));
-const port=Number(process.env.PORT||4322);const host='127.0.0.1';
+const port=Number(process.env.PORT||(internal?4324:4322));const host='127.0.0.1';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.mp4':'video/mp4','.woff':'font/woff','.woff2':'font/woff2','.txt':'text/plain','.xml':'application/xml','.pdf':'application/pdf'};
 const attempts=new Map();
 const server=createServer(async(req,res)=>{

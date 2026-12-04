@@ -1,4 +1,5 @@
 import reelData from '../data/reels.json';
+import {internalPreview} from '../data/internal-preview';
 
 type Reel={id:string;title:{fr:string;en:string};description:{fr:string;en:string};src:string;mobileSrc?:string;poster:string;duration:number;credits:{name:string;sourceUrl:string}[]};
 const reels=reelData as Reel[];
@@ -7,9 +8,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const saveData=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
 const read=(key:string)=>{try{return sessionStorage.getItem(key);}catch{return null;}};
 const write=(key:string,value:string)=>{try{sessionStorage.setItem(key,value);}catch{}};
-const requested=new URLSearchParams(location.search).get('intro')||read('unmissabl-reel');
+const requested=internalPreview ? new URLSearchParams(location.search).get('intro')||read('unmissabl-reel') : null;
 const reel=reels.find(r=>r.id===requested)||reels[0];
-if(reel)write('unmissabl-reel',reel.id);
+if(internalPreview && reel)write('unmissabl-reel',reel.id);
 
 const hero=document.querySelector<HTMLElement>('[data-cinema-hero]');
 const loader=document.querySelector<HTMLElement>('#entry-loader');
@@ -45,7 +46,7 @@ if(hero){
   src=matchMedia('(max-width: 760px)').matches&&reel.mobileSrc?reel.mobileSrc:reel.src;
   poster.src=reel.poster;
   const title=hero.querySelector('[data-reel-title]');if(title)title.textContent=reel.title[lang];
-  const credit=hero.querySelector('[data-reel-credit]');if(credit)credit.textContent=lang==='fr'?'Extraits des portfolios du collectif · films et crédits':'Excerpts from the collective’s portfolios · films and credits';
+  const credit=hero.querySelector('[data-reel-credit]');if(credit)credit.textContent=lang==='fr'?'Extraits des portfolios du collectif':'Excerpts from the collective’s portfolios';
  }
  let userPaused=reduced.matches;
  let inView=true;

@@ -1,6 +1,6 @@
 # Proposition commerciale locale
 
-Le modèle `/fr/proposal/` (anglais : `/en/proposal/`) permet d’adapter client, interlocuteur, objectif, lieux, période, validité, livrables, quantités, prix HT, TVA, droits et conditions. Il est destiné à l’équipe commerciale et doit rester `noindex`. Aucun mécanisme d’authentification n’est inclus : ne pas présenter une page non indexée comme confidentielle.
+Démarrer l’aperçu interne avec `npm run preview:internal`, puis ouvrir [l’éditeur en français](http://127.0.0.1:4324/fr/proposal/) ou [l’éditeur en anglais](http://127.0.0.1:4324/en/proposal/). Le modèle permet d’adapter client, interlocuteur, objectif, lieux, période, validité, livrables, quantités, prix HT, TVA, droits et conditions. Le serveur interne écoute uniquement sur l’interface locale.
 
 Les modèles hôtel, golf, resort, automobile et haras fournissent uniquement des suggestions de livrables. Ils ne fixent aucun prix, aucune quantité de contenu garantie, aucune disponibilité ni remise. Tous les prix sont laissés vides. Une ligne incomplète affiche « À chiffrer ». Une TVA non renseignée ne produit pas de total TTC et ne signifie pas une exonération.
 

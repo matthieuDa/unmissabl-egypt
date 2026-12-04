@@ -53,3 +53,18 @@ Le cas Elewana documente les lieux, les rôles et les médias consultables. Le b
 1. Inspecter les 12 URL corrigées dans Search Console et consigner la date, la canonique retenue par Google et l’état d’indexation. Vérifier les demandes déjà signalées pour les deux pages Réalisations.
 2. Comparer les 28 jours avant et après publication pour les impressions et les clics hors marque des URL ciblées. Inclure les demandes de devis attribuables à la recherche si la donnée est disponible.
 3. Dans un deuxième lot, tester sur une réalisation éligible un lecteur accessible dès le chargement, une miniature stable et les données `VideoObject`. [Guide Google sur les vidéos](https://developers.google.com/search/docs/appearance/video)
+
+## Relevé Search Console du 4 décembre 2026
+
+La propriété unmissabl.com affiche 9 pages indexées et 30 pages non indexées. L’inspection des 12 URL prioritaires confirme 7 pages indexées. Pour chacune, Google retient l’URL inspectée, qui correspond à la canonique déclarée. [Rapport d’indexation](https://search.google.com/search-console/index?resource_id=sc-domain%3Aunmissabl.com)
+
+| Page | Français | Anglais |
+| --- | --- | --- |
+| Accueil | Indexée | Indexée |
+| Réalisations | Indexée | Indexée |
+| Hôtellerie | Détectée, actuellement non indexée | Détectée, actuellement non indexée |
+| Voyage | Indexée | Détectée, actuellement non indexée |
+| Elewana | URL inconnue de Google | Détectée, actuellement non indexée |
+| Contact | Indexée | Indexée |
+
+L’inspection indique « Sans objet » pour la canonique des cinq URL non indexées. Ces résultats portent sur le site en ligne au moment du contrôle. La prochaine version reste en local.
