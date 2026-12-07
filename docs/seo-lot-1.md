@@ -68,3 +68,19 @@ La propriété unmissabl.com affiche 9 pages indexées et 30 pages non indexées
 | Contact | Indexée | Indexée |
 
 L’inspection indique « Sans objet » pour la canonique des cinq URL non indexées. Ces résultats portent sur le site en ligne au moment du contrôle. La prochaine version reste en local.
+
+Le 4 décembre, Google a confirmé l’ajout de cinq URL à la file d’attente d’exploration prioritaire après une demande dans Search Console.
+
+- `/fr/sectors/hospitality/` et `/en/sectors/hospitality/`
+- `/en/sectors/travel/`
+- `/fr/projects/elewana-collection/` et `/en/projects/elewana-collection/`
+
+Leur indexation effective reste à constater dans l’inspection des URL.
+
+## Relevé du 7 décembre 2026
+
+L’inspection confirme que les cinq URL demandées le 4 décembre sont désormais indexées. Le rapport du domaine affiche 136 pages indexées et 18 non indexées. Sur ces 18 URL, 9 sont des variantes avec une canonique correcte, 3 redirigent et 1 porte une directive `noindex`. Les cinq URL explorées sans indexation comprennent une ancienne adresse HTTP et quatre réalisations anglophones. [Rapport des pages](https://search.google.com/search-console/index?resource_id=sc-domain%3Aunmissabl.com)
+
+Le rapport vidéo, mis à jour le 3 décembre, recense 3 vidéos indexées et 61 exclues au motif que la vidéo ne constitue pas le contenu principal d’une page de lecture. Priorité au test d’une fiche projet centrée sur son film, avec lecteur détectable au chargement, miniature stable et données `VideoObject`. [Rapport des vidéos](https://search.google.com/search-console/video-index?resource_id=sc-domain%3Aunmissabl.com)
+
+Le sitemap servi par le domaine contient encore 184 URL. Les trois pages Yachting figurent dans les 187 URL du sitemap local. Après mise en ligne, vérifier leurs réponses HTTP, leurs canoniques et leur présence dans le sitemap public avant de demander leur indexation.
